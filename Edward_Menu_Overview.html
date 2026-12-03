@@ -419,7 +419,7 @@
 Settings &mdash; Automations &mdash;
     Master ................. Fuel Management ....... Arming Management
     Pitot Heat .............. Radiator Management .... Bombbay Automation
-    Bomb Run Calls ......... Nav Updates</pre>
+    Cold Start Help ........ Bomb Run Calls ......... Nav Updates</pre>
   </section>
 
   <section>
@@ -464,7 +464,10 @@ Settings &mdash; Automations &mdash;
       <p>A digit ring is composed of
       <span class="menu-label">0</span>&ndash;<span class="menu-label">9</span> and
       <span class="menu-label">DEL</span>, a decimal point being added where a frequency or a run-in
-      figure calls for one.</p>
+      figure calls for one. The figure is shown in the centre hub as it is typed, under a title naming
+      what it is: <span class="menu-label">Heading &deg;M</span>,
+      <span class="menu-label">Altitude ft.</span>, or <span class="menu-label">Manual tune</span>
+      for a frequency.</p>
       <p>The centre hub reads <span class="menu-label">Edward</span> by default. Where the ring
       itself has some current reading of its own to give &mdash; <span class="menu-label">Navigation</span>'s
       nav picture, <span class="menu-label">Drift-Recorder</span>'s reading, <span class="menu-label">By
@@ -496,6 +499,15 @@ Settings &mdash; Automations &mdash;
       <code>Install.bat</code> be run again, and the red ring's hub reads
       <span class="menu-label">Edward disabled &ndash; run Install.bat</span>. He returns once the
       installer has been run and DCS restarted.</p>
+      <p class="screen-only">What each kind of flight can use &mdash; single player, hosting, or a
+      Client on a server that allows or withholds aircraft data &mdash; may be seen by choosing it
+      above the demonstration menu in <a href="Edward_At_A_Glance.html">Edward at a Glance</a>.</p>
+      <p>That file, MissionScripting.lua, lies in the DCS game folder, yet DCS's integrity check
+      does not count the installer's change against it: a server requiring pure clients admits
+      EDWARD's pilots. Should a server refuse a slot with the message
+      <span class="menu-label">Pure client is required</span>, the shield at the head of the
+      multiplayer server list, shown red, names the file at fault when clicked; other mods that
+      alter game files are the usual cause.</p>
       <p><i>Note.&mdash;</i> In the markings given at 4.1&ndash;4.8 below, wording set in capitals is
       the wedge's own; <i>wording set thus</i> stands for a figure or a name filled in by EDWARD as
       the wedge is drawn.</p>
@@ -530,7 +542,19 @@ Settings &mdash; Automations &mdash;
       Metres.</p>
       <p>Automations lists every action EDWARD is able to take of his own accord: a master switch
       for all of them, and one switch each for Fuel Management, Arming Management, Pitot Heat,
-      Radiator Management, Bombbay Automation, Bomb Run Calls and Nav Updates (see Check List).</p>
+      Radiator Management, Bombbay Automation, Cold Start Help, Bomb Run Calls and Nav Updates (see
+      Check List). Cold Start Help holds three switches: Power On, Magnetos and Night Lights.</p>
+      <p>Power On: in a cold aircraft on the ground, a few seconds after you are in the cockpit,
+      EDWARD says &ldquo;Let me get the power sir&rdquo; and switches the main power on. If you have
+      put the power on yourself first, he leaves it. When you ask the ground crew to prime the
+      engines and they answer, EDWARD switches on both magnetos of one engine (&ldquo;Magnetos on,
+      port engine&rdquo; or starboard), and those of the other engine once the first runs smoothly,
+      anywhere between 600 and 1,700 rpm. Pitot Heat and the radiator shutters wait
+      until the power is on and, at night, his lights are on.</p>
+      <p>Night Lights: at night EDWARD puts the right instrument light, the J.B.B. light and the UV
+      light on one by one, a few seconds after the power comes on, puts the first two out once you are taxiing, and back on
+      after a night landing once you have slowed to taxi speed. At dawn he puts out the right
+      instrument and J.B.B. lights, and the UV light at sunrise.</p>
       <p>Arming Management governs the bomb run as a whole. Bombbay Automation governs only whether
       EDWARD works the bomb doors himself during a run. Bomb Run Calls holds three switches for what
       EDWARD says between the IP and the target (see 4.7): Landmark Calls, Height &amp; Speed Calls,
@@ -585,6 +609,11 @@ Settings &mdash; Automations &mdash;
                 <span class="menu-label">is OFF</span></li>
               <li><span class="menu-label">Bombbay Automation is ON</span> /
                 <span class="menu-label">is OFF</span></li>
+              <li><span class="menu-label">Cold Start Help</span> &mdash;
+                <span class="menu-label">Power On is ON</span> / <span class="menu-label">is OFF</span>,
+                <span class="menu-label">Magnetos are ON</span> / <span class="menu-label">are OFF</span>,
+                <span class="menu-label">Night Lights are ON</span> / <span class="menu-label">are OFF</span>,
+                with <span class="menu-label">Go Back</span></li>
               <li><span class="menu-label">Bomb Run Calls</span> &mdash;
                 <span class="menu-label">Landmark Calls are ON</span> / <span class="menu-label">are OFF</span>,
                 <span class="menu-label">Height &amp; Speed Calls are ON</span> / <span class="menu-label">are OFF</span>,
@@ -601,25 +630,34 @@ Settings &mdash; Automations &mdash;
     <div class="step"><h3><span class="num">4.3</span> Fuel</h3>
       <p>Time Left gives the remaining flight time and gallons for All, Outer, or Mains, the overall
       burn rate being used regardless of which tank the engines are actually drawing from.</p>
-      <p>That burn rate is taken, as a navigator took it, from the Pilot's Notes consumption table
-      for the boost and mixture the engines are set to. The fuel gauges are watched against it over
-      the longer run: should the fuel go more than about fifteen per cent faster or slower than the
-      book over ten minutes or more, EDWARD says so.</p>
+      <p>That burn rate is taken, as a navigator took it, from a consumption table for the boost,
+      rpm and mixture the engines are set to; the table was measured in flight in DCS itself, the
+      printed figures reading ten to twenty per cent high there. The fuel gauges are watched against
+      it over the longer run: should the fuel go more than about fifteen per cent faster or slower
+      than the table over ten minutes or more, EDWARD says so.</p>
       <p>A.M.P.G. gives the air miles per gallon at once, upon a single click: true airspeed over
-      that same book burn rate. Both rings remain open after a reading, as at 4.1 above.</p>
+      that same table burn rate. Both rings remain open after a reading, as at 4.1 above.</p>
       <p>Fuel to Point gives the gallons and time required to reach the Waypoint, Homebase, Landing
-      field, or Map Point selected, calculated the moment the ring is opened and re-checked upon a
+      field, Alternate field, or Map Point selected, calculated the moment the ring is opened and re-checked upon a
       further click. Being worked from the present speed and fuel burn, it is only given in flight:
       below 120 mph, on the ground or in the take-off run, each wedge reads &ldquo;when
       airborne&rdquo; instead.</p>
       <p>Homebase is the airfield the flight started from: the field the aircraft stands on at a
-      cold or hot start; failing that, the field at the first or last waypoint where that waypoint
-      is on the ground; failing that, the nearest friendly field there is.</p>
+      cold or hot start. On an air start it is the Landing field below; where the route plans no
+      landing, the friendly field nearest the start point.</p>
       <p>The Landing field is where the route plans to land: the field of its last Land waypoint,
       or, on a route loaded from the F10 map (where every point is a turning point), the field
       nearest the last point when that point is named Home, Land or Landing. Where the route lands
       back at its home field, both wedges show the same figure; where it plans no landing, the wedge
       says so.</p>
+      <p>The Alternate is the friendly field nearest the target (the waypoint named TGT), for a
+      diversion after the attack. It is never the Homebase or Landing field, and there is only an
+      Alternate where the route plans a landing. Airfield names are given as DCS gives them.</p>
+      <p>All three fields are marked on the F10 map for your side, named with their part, as
+      <span class="menu-label">Bembridg (Alternate)</span>; where the Home and Landing field are one
+      and the same it is named once, as Home: <span class="menu-label">Funtington (Home)</span>. In a mission saved with its
+      landmarks (the <span class="menu-label">_navpoints</span> file) they are nav points instead,
+      and every flight in a multiplayer mission gets its own three from there.</p>
       <div class="markings"><span class="head">Markings</span>
         <ul>
           <li><span class="menu-label">Time Left</span> &mdash; <span class="menu-label">All</span>,
@@ -640,6 +678,9 @@ Settings &mdash; Automations &mdash;
               <li><span class="menu-label">To Landing</span>, giving the field's name
                 (<span class="menu-label">Landing (Carpiquet)</span>), or reading
                 <span class="menu-label">To Landing &mdash; none on route</span></li>
+              <li><span class="menu-label">To Alternate</span>, giving the field's name
+                (<span class="menu-label">Alternate (Lessay)</span>), or reading
+                <span class="menu-label">To Alternate &mdash; none on route</span></li>
               <li><span class="menu-label">To Map Point</span> &mdash; one wedge for each marker
                 held: <span class="menu-label">IP</span>, <span class="menu-label">TGT</span>,
                 <span class="menu-label">NAV</span>, <span class="menu-label">HOME</span>,
@@ -652,17 +693,31 @@ Settings &mdash; Automations &mdash;
 
     <div class="step"><h3><span class="num">4.4</span> Radio</h3>
       <p>The T-1154 transmitter and the R-1155 receiver are each tuned independently, each having a
-      Manually Tune digit ring (para. 4) and a Predefined Frequencies list covering all twenty-four
-      channels laid down in the Mission Editor for that radio, each shown with its preset letter and
-      frequency. The transmitter also has its power switch on this ring.</p>
-      <p>The R-1155 may be tuned to any frequency typed. The T-1154 is to be set only to one of its
-      fixed presets, and a frequency typed upon it is snapped to the nearest of these.</p>
+      Manually Tune digit ring (para. 4) and a Predefined Frequencies list, each entry shown with its
+      preset letter and frequency. The receiver's list covers all twenty-four channels laid down in the
+      Mission Editor; the transmitter's gives its own twenty-one fixed preset letters, seven to a
+      range, being the only ones its knob can reach. The transmitter also has its power switch on
+      this ring.</p>
+      <p>The R-1155 may be tuned to any frequency typed within its wavebands, 75&ndash;500 and
+      600&ndash;1500 Kc/s and 3&middot;0&ndash;18&middot;5 Mc/s; a figure below 75 is read as Mc/s,
+      75 and over as Kc/s, and one off the dial is declined by Edward. The T-1154 is to be set only to one of its
+      fixed presets, and a frequency typed upon it is snapped to the nearest of these. A T-1154 tune
+      asked for while the set is off first switches it on and warms it up, and is made once it is
+      warm.</p>
       <p>The centre hub gives each set's present frequency. While a set is at work, its line gives
       the work instead, blinking so that it is noticed: the transmitter&rsquo;s warming up, which
       takes about a minute after it is switched on and is counted down in seconds; a tune in hand;
       or a tune waiting. Switching the transmitter on takes the navigator but a few seconds, after
       which he is free: an R-1155 tune asked for during the warm-up is made at once, whereas a
       T-1154 tune waits until the set is warm, there being no purpose in tuning it cold.</p>
+      <p>Every radio task puts the player in the navigator's seat for its length, and navigation
+      comes first. A tune, the transmitter's power switch or Manual Radio Tuning asked for within two
+      minutes of a turn waits &mdash; &ldquo;Turn coming up &mdash; I'll tune the radio once we're
+      steady on the new leg.&rdquo; &mdash; and is made once the turn has been flown and the wings
+      have been level for five seconds after it, whatever the heading; should no turn be flown at
+      all, it is made thirty seconds after the turning point. Should the next turn then be under a minute away,
+      a tune waits for that one as well. Nor is one begun within ten seconds of a correction call
+      (&ldquo;Off track &hellip;&rdquo;). A task already under way is never broken off.</p>
       <p>Manual Radio Tuning is fitted as a fourth wedge and hands the sets over to the player
       entirely: the menu closes, the player is moved to the navigator's seat, and the camera is
       brought upon the radio panel, the player working the sets by hand and returning to the pilot's
@@ -676,7 +731,8 @@ Settings &mdash; Automations &mdash;
             <span class="menu-label">Predefined Frequencies</span></li>
           <li><span class="menu-label">Tune R-1155 Receiver</span> &mdash; the same pair of
             wedges</li>
-          <li>Predefined Frequencies is laid out in three ranges, each of eight channels:
+          <li>Predefined Frequencies is laid out in three ranges, of eight channels each for the
+            receiver and seven preset letters each for the transmitter:
             <span class="menu-label">Range 1 (10.0 - 5.5 Mc)</span>,
             <span class="menu-label">Range 2 (5.5 - 3.0 Mc)</span>,
             <span class="menu-label">Range 3 (500 - 200 Kc)</span>; each channel carries its preset
@@ -714,6 +770,12 @@ Settings &mdash; Automations &mdash;
       <span class="menu-label">NAV-1</span> and <span class="menu-label">NAV - 1</span> are all held
       as <span class="menu-label">NAV1</span>, which is a separate point from a plain
       <span class="menu-label">NAV</span>.</p>
+      <p>The lists also hold the route's Home, Landing and Alternate fields, named as their marks
+      (<span class="menu-label">Funtington (Home)</span>), and any such marks the mission already
+      carries when it starts.</p>
+      <p>Map points serve in single player and for the host. As a Client in multiplayer a player's own
+      F10 marks do not reach the menu, and the map-point wedges read
+      <span class="menu-label">Not available as Client</span>.</p>
       <p>Should two marks bear the same name, the later is held under
       the next free number (<span class="menu-label">NAV2</span>, and so on), though the map
       continues to show the name as written; it is therefore best to number the marks when placing
@@ -745,6 +807,13 @@ Settings &mdash; Automations &mdash;
       <p>By D.R. Landmarks is fitted here as a fourth wedge and is described fully in the Dead
       Reckoning Landmark Notes. Its wedge and hub show the landmarks picked along your route, and
       keep your own <i>FP -</i> marks for later flights.</p>
+      <p>Time To Point is the fifth wedge. It gives the time to reach a Waypoint, a Map Point or one
+      of the route's D.R. landmarks, flying straight there from where you are at the groundspeed you
+      are making, taken over the last half minute so that the times do not jump. Each time is worked
+      out the moment the ring is opened and again upon a further click. Like Fuel to Point it is only
+      given in flight: below 120 mph each wedge reads &ldquo;when airborne&rdquo;. The landmarks
+      listed are those still ahead, not yet called. As a Client in multiplayer the waypoints and
+      landmarks are given, the map points are not.</p>
       <div class="markings"><span class="head">Markings</span>
         <ul>
           <li><span class="menu-label">By Waypoints</span> &mdash;
@@ -780,6 +849,14 @@ Settings &mdash; Automations &mdash;
             <span class="menu-label">Save My Landmarks (<i>n</i>)</span>: it keeps those marks as your
             own landmarks for every later flight on this map, takes them off the map, and the hub then
             reads <span class="menu-label">SAVED <i>n</i> OF YOURS</span>. Single player only.</li>
+          <li><span class="menu-label">Time To Point</span> &mdash;
+            <span class="menu-label">To Waypoint</span> (up to eight to a ring, as above),
+            <span class="menu-label">To Map Point</span> and
+            <span class="menu-label">To Landmark</span> (more than eight are grouped as
+            <span class="menu-label">Landmarks 1-7</span> and so on), each wedge giving its time, e.g.
+            <span class="menu-label">WP3 TGT &mdash; 14 min 30 s</span> (an hour or more in hours and
+            minutes: <span class="menu-label">1h 5 min</span>); with no landmarks left it reads
+            <span class="menu-label">No landmarks ahead</span></li>
         </ul>
       </div>
     </div>
@@ -856,11 +933,12 @@ Settings &mdash; Automations &mdash;
       <p>(a) each landmark within a mile of the run-in line, as it comes abeam, with its side and
       distance &mdash; &ldquo;Church passing to port, half a mile.&rdquo;, &ldquo;Rail Yard under us
       now.&rdquo; &mdash; but none in the last mile;</p>
-      <p>(b) every fifteen or twenty seconds, the height against the target waypoint's and the true
-      airspeed against its planned speed, spoken only when they are off &mdash; &ldquo;A little
-      high.&rdquo;, &ldquo;Way low.&rdquo;, &ldquo;Speed 215, we want 230.&rdquo; The speed calls
-      stop a minute out and the height calls ten seconds out. A map point carries no height or speed
-      of its own, so with a map-point target these calls are not given;</p>
+      <p>(b) every fifteen or twenty seconds, the height against the target waypoint's, spoken only
+      when it is off &mdash; &ldquo;A little high.&rdquo;, &ldquo;Way low.&rdquo; &mdash; until ten
+      seconds out; and in the last minute, at every check, the true airspeed &mdash; &ldquo;Speed
+      215.&rdquo; The target waypoint's speed is the bombing speed, so hold it for that last minute.
+      A map point carries no height or speed of its own, so with a map-point target these calls are
+      not given;</p>
       <p>(c) at two miles, the target cue &mdash; &ldquo;Target coming up &mdash; just past the
       Church, dead ahead.&rdquo;, or, with nothing near it to name, &ldquo;Target dead ahead, two
       miles.&rdquo; If the aircraft is not heading straight for the target, the cue says where it lies

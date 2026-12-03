@@ -456,7 +456,7 @@
       <h3>Bombing</h3>
       <ul class="notes">
         <li>Picks the target if the mission has a waypoint named <span class="menu-label">TGT</span>, and the IP if one is named <span class="menu-label">IP</span>.</li>
-        <li>Lets you choose the target and IP yourself, from the route or from F10 map points.</li>
+        <li>Lets you choose the target and IP yourself, from the route or from F10 map points (map points work in single player and as host; as a multiplayer Client they read <span class="menu-label">Not available as Client</span>).</li>
         <li>Arms the bombs and fuzes at the IP, one switch at a time.</li>
         <li>Opens and closes the bomb bay.</li>
         <li>Gives the course to the target from the IP and counts down the last minute.</li>
@@ -513,6 +513,13 @@
 
     <figure>
       <div class="pie-frame" id="pieFrame">
+        <div class="pie-flight" id="pieFlight" role="group" aria-label="Kind of flight">
+          <button type="button" data-flight="sp" aria-pressed="true">Single Player</button>
+          <button type="button" data-flight="host" aria-pressed="false">Host</button>
+          <button type="button" data-flight="client" aria-pressed="false">Client (server allows export)</button>
+          <button type="button" data-flight="blocked" aria-pressed="false">Client (server blocks export)</button>
+        </div>
+        <p class="pie-flight-note" id="pieFlightNote"></p>
         <div class="pie-breadcrumb" id="pieBreadcrumb">Root</div>
         <div class="pie-stage">
           <svg id="pieSvg" viewBox="0 0 380 380" role="img" aria-label="Interactive demo of the Edward overlay pie menu"></svg>
@@ -704,6 +711,44 @@
     font-family: inherit;
   }
   .pie-controls button:hover { background: #1f271c; }
+  /* Kind-of-flight buttons (7.39): what each kind of flight can use. Same skin as the controls;
+     the chosen one lit in the wedge-text yellow. Colours below are the real menu's
+     (EdwardOverlayMenu.lua): COLOR_LABEL_DIM, COLOR_NOTE, COLOR_DISABLED_RED / _TEXT. */
+  .pie-flight {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 0.5rem;
+  }
+  .pie-flight button {
+    background: #1d2018;
+    color: #a3aa97;
+    border: 1px solid #343a2c;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+  .pie-flight button:hover { background: #1f271c; }
+  .pie-flight button[aria-pressed="true"] {
+    color: #090709;
+    background: #dab42d;
+    border-color: #dab42d;
+  }
+  .pie-flight-note {
+    color: #a3aa97;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    margin: 0 0 0.6rem;
+    min-height: 2.9em;
+  }
+  .pie-wedge.red, .pie-wedge.red:hover { fill: #b01818; }
+  .pie-wedge.inert { cursor: default; }
+  .pie-wedge-text.dim { fill: #57542f; }
+  .pie-wedge-note { fill: #e8e8e8; font-size: 8px; }
+  .pie-center.alert { fill: #b01818; }
+  .pie-center-text.alert { fill: #ffffff; font-size: 8.5px; }
   .pie-hint {
     font-size: 0.75rem;
     color: #a3aa97;
@@ -721,7 +766,7 @@
     // default, matching Fuel/Pitot Heat/Radiator; only the master/fuel/pitotHeat/radiator group
     // defaulted true from the start. bombBay (2026-09-10) moved here from state.weapons - see
     // Hooks/EdwardMenuPoints/Settings.lua's automation.bombBay.
-    automation: { master: true, fuel: true, arming: true, pitotHeat: true, radiator: true, bombBay: true },
+    automation: { master: true, fuel: true, arming: true, pitotHeat: true, radiator: true, bombBay: true, nightLights: true, powerOn: true },
     navActive: true,
     // Hooks/EdwardMenuPoints/Settings.lua's edward-message-settings.txt (Messages_Plan.md phase 3).
     messageMode: 'box',
@@ -732,7 +777,7 @@
     driftChecking: false,
     // Before any check the real hub shows the met-forecast triangle (DriftRecorder.lua, 2026-10-08);
     // "No reading yet" only when the mission has no forecast (Dynamic weather).
-    driftResults: 'Course 090°M | Drift 4° Stbd | Track 094°M | Met 000°/17 Mph',
+    driftResults: 'Course 090°M | Drift 4° Stbd | Track 094°M | Met 000°/15 Kt',
     navPicture: null, // null, or {tag, source:'waypoint'|'marker', steerDeg, speed} - set on selection, read by navPictureText()
     weapons: {
       selectedTarget: null, selectedIP: null, // null, or a demo label string like 'WP5'
@@ -809,6 +854,18 @@
     });
     return wedges;
   }
+  function coldStartWedges() {
+    var a = state.automation;
+    var list = [['powerOn', 'Power On', ' is '], ['magnetos', 'Magnetos', ' are '], ['nightLights', 'Night Lights', ' are ']];
+    var wedges = [{ text: 'Go Back', back: true }];
+    list.forEach(function (s) {
+      if (a[s[0]] === undefined) a[s[0]] = true;
+      wedges.push({ text: s[1] + s[2] + (a[s[0]] ? 'ON' : 'OFF'),
+        action: function () { a[s[0]] = !a[s[0]]; toast('EDMod: Cold start help - ' + s[1] + ': ' + (a[s[0]] ? 'ON' : 'OFF')); },
+        gotoLevel: coldStartWedges, gotoLevelLabel: ['Settings', 'Automations', 'Cold Start Help'] });
+    });
+    return wedges;
+  }
   function automationWedges() {
     var a = state.automation;
     function toggleWedge(key, label) {
@@ -839,6 +896,8 @@
             : 'Bomb bay automation OFF - the bomb bay is yours. (demo)'), 5);
         },
         gotoLevel: automationWedges, gotoLevelLabel: ['Settings', 'Automations'] },
+      // Cold Start Help (2026-12-02): Power On and Night Lights, like Bomb Run Calls.
+      { text: 'Cold Start Help', submenu: coldStartWedges },
       // Bomb Run Calls (2026-11-11, Next_Steps_Plan 7.2): the three cueing-call switches, each
       // re-showing its own ring like Bombbay Automation (Settings.lua's buildBombCallWedges).
       { text: 'Bomb Run Calls', submenu: bombCallWedges },
@@ -965,9 +1024,9 @@
     return w;
   }
   // "To Homebase" (added 2026-09-12, Martin's ask) is now REAL, not just previewed - shipped the
-  // same day in EdwardCore.lua's EdwardCaptureHomeAirfield (four-tier fallback: cold/hot-parked
-  // spawn position, then WP0-as-ground-point, then last-WP-as-ground-point, then a no-cutoff
-  // nearest-friendly-airfield catch-all) and Fuel.lua's buildHomebaseWedge. Demo name here is still
+  // same day; since 2026-11-29 (7.20) EdwardCore.lua's EdwardCaptureFields with the rule in
+  // EdwardDRCore.pickFields (ground start: the field WP0 is on; air start: the landing field, else
+  // the friendly field nearest WP0) and Fuel.lua's buildHomebaseWedge. Demo name here is still
   // illustrative, same as every other placeholder value on this page - only the underlying
   // detection logic and the "To Waypoint"/"To Map Point" rename are real. Takes the place of the
   // ring's own "Go Back" wedge - safe to drop since right-click still steps back everywhere, same
@@ -976,18 +1035,24 @@
   // To Landing (2026-11-11, Next_Steps_Plan 7.1): the route's landing field - the last Land
   // waypoint, or a last point named Home / Land / Landing (Fuel.lua's buildLandingWedge).
   var DEMO_LANDING = 'Carpiquet';
+  // To Alternate (2026-11-29, Next_Steps_Plan 7.20): the friendly field nearest the target, only
+  // when the route has a landing field (Fuel.lua's buildAlternateWedge, rule EdwardDRCore.pickFields).
+  var DEMO_ALTERNATE = 'Lessay';
   function fuelToPointWedges() {
     // Eager-calculated (2026-09-12, same change as the WP/map-point rings above).
     if (!state.fuelToPoint.home) state.fuelToPoint.home = fuelToPointResult('Home (' + DEMO_HOMEBASE + ')');
     if (!state.fuelToPoint.landing) state.fuelToPoint.landing = fuelToPointResult('Landing (' + DEMO_LANDING + ')');
-    // The two long field labels sit in the middle slots, the short submenu labels at the ends.
+    if (!state.fuelToPoint.alternate) state.fuelToPoint.alternate = fuelToPointResult('Alternate (' + DEMO_ALTERNATE + ')');
+    // The long field labels sit in the middle slots, the short submenu labels at the ends.
     return [
       { text: 'To Waypoint', submenu: fuelWaypointChunks },
       { text: state.fuelToPoint.home, keepOpenHere: true,
         action: function () { state.fuelToPoint.home = fuelToPointResult('Home (' + DEMO_HOMEBASE + ')'); } },
       { text: state.fuelToPoint.landing, keepOpenHere: true,
         action: function () { state.fuelToPoint.landing = fuelToPointResult('Landing (' + DEMO_LANDING + ')'); } },
-      { text: 'To Map Point', submenu: fuelMarkerWedges }
+      { text: state.fuelToPoint.alternate, keepOpenHere: true,
+        action: function () { state.fuelToPoint.alternate = fuelToPointResult('Alternate (' + DEMO_ALTERNATE + ')'); } },
+      { text: 'To Map Point', submenu: fuelMarkerWedges, notAsClient: true }
     ];
   }
   function fuelWedges() {
@@ -1034,21 +1099,22 @@
     });
     return (best && bestDiff <= 5000) ? best : null;
   }
-  function buildPresetRangeWedges(range, onSelect) {
+  // perRange: 7 for the T-1154 (its knob reaches 7 letters a range; the 8th, H/R/Z, is mission-only).
+  function buildPresetRangeWedges(range, onSelect, perRange) {
     var w = [{ text: 'Go Back', back: true }];
-    DEMO_PRESETS[range].forEach(function (mhz, i) {
+    DEMO_PRESETS[range].slice(0, perRange || 8).forEach(function (mhz, i) {
       var letter = RANGE_LETTERS[range][i];
       w.push({ text: letter + ' : ' + formatPresetFreq(mhz), keepOpen: true,
         action: function () { onSelect(letter, mhz); } });
     });
     return w;
   }
-  function buildPresetFrequencyWedges(onSelect) {
+  function buildPresetFrequencyWedges(onSelect, perRange) {
     return [
       { text: 'Go Back', back: true },
-      { text: RANGE_LABELS[1], submenu: function () { return buildPresetRangeWedges(1, onSelect); } },
-      { text: RANGE_LABELS[2], submenu: function () { return buildPresetRangeWedges(2, onSelect); } },
-      { text: RANGE_LABELS[3], submenu: function () { return buildPresetRangeWedges(3, onSelect); } }
+      { text: RANGE_LABELS[1], submenu: function () { return buildPresetRangeWedges(1, onSelect, perRange); } },
+      { text: RANGE_LABELS[2], submenu: function () { return buildPresetRangeWedges(2, onSelect, perRange); } },
+      { text: RANGE_LABELS[3], submenu: function () { return buildPresetRangeWedges(3, onSelect, perRange); } }
     ];
   }
   function interpretManualTune(buffer) {
@@ -1086,7 +1152,7 @@
       { text: 'Predefined Frequencies', submenu: function () {
         return buildPresetFrequencyWedges(function (letter, mhz) {
           toast('Edward: T-1154 tuning to preset ' + letter + ' (' + formatPresetFreq(mhz) + ') (demo)', 6);
-        });
+        }, 7);
       } }
     ];
   }
@@ -1218,7 +1284,7 @@
   var KTS_TO_MPH_DEMO = 1.15078; // same conversion Radio-side already uses via MPS_TO_MPH/MPS_TO_KTS
   var DEMO_DRIFT = { driftPart: null, gsPart: null, windPart: null };
   function composeDriftResults() {
-    if (!DEMO_DRIFT.driftPart) return 'Course 090°M | Drift 4° Stbd | Track 094°M | Met 000°/17 Mph';
+    if (!DEMO_DRIFT.driftPart) return 'Course 090°M | Drift 4° Stbd | Track 094°M | Met 000°/15 Kt';
     return DEMO_DRIFT.driftPart + ' | ' + (DEMO_DRIFT.gsPart || 'GS --') + ' | ' + (DEMO_DRIFT.windPart || 'Wind --');
   }
   function clearDriftCheckTimers() {
@@ -1273,7 +1339,7 @@
       toast('Edward: Groundspeed - ' + gsKts + ' kts (demo)', 8);
     });
     schedule(t + 15000, function () {
-      DEMO_DRIFT.windPart = 'Wind 240°/' + Math.round(18 * KTS_TO_MPH_DEMO) + ' Mph';
+      DEMO_DRIFT.windPart = 'Wind 240°/9 m/s';
       // With a measured wind the real hub turns live (DriftRecorder.lua's liveTriangle, 2026-10-06):
       // Course (nose now) / Drift / Track (course + drift) / measured wind. Demo: course 090°M.
       var m = /Drift (\d+)° (Port|Starboard)/.exec(DEMO_DRIFT.driftPart) || [0, '0', 'Port'];
@@ -1422,7 +1488,7 @@
     // wedge. Order matches buildNavigationWedges() exactly.
     var w = [
       { text: 'By\nWaypoints', submenu: navWaypointChunks },
-      { text: 'By\nMap Points', submenu: markerWedges },
+      { text: 'By\nMap Points', submenu: markerWedges, notAsClient: true },
       { text: 'Drift-Recorder', submenu: driftRecorderWedges },
       { text: 'By\nDR Landmarks', submenu: drLandmarksWedges }
     ];
@@ -1611,14 +1677,14 @@
         return [
           { text: 'Go Back', back: true },
           { text: 'TGT Waypoint', submenu: function () { return waypointPickerWedges('TGT', DEMO_TGT_WAYPOINTS); } },
-          { text: 'TGT MapPoint', submenu: function () { return markerPickerWedges('TGT'); } }
+          { text: 'TGT MapPoint', submenu: function () { return markerPickerWedges('TGT'); }, notAsClient: true }
         ];
       } },
       { text: 'IP — ' + (state.weapons.selectedIP || 'none'), submenu: function () {
         return [
           { text: 'Go Back', back: true },
           { text: 'IP Waypoint', submenu: function () { return waypointPickerWedges('IP', DEMO_IP_WAYPOINTS); } },
-          { text: 'IP MapPoint', submenu: function () { return markerPickerWedges('IP'); } }
+          { text: 'IP MapPoint', submenu: function () { return markerPickerWedges('IP'); }, notAsClient: true }
         ];
       } },
       { text: 'Arm Weapons', submenu: armWeaponsWedges },
@@ -1693,8 +1759,44 @@
     el._t = setTimeout(function () { el.hidden = true; }, (seconds || 3) * 1000);
   }
 
+  // ---- Kind of flight (7.39, 2026-12-02) --------------------------------------------------------
+  // The four buttons above the dial. 'client' mirrors EdwardOverlayMenu.lua's clientSubstituted():
+  // a wedge marked notAsClient keeps its place, its label in dimmed yellow with "Not available as
+  // Client" under it in white, and a click does nothing. 'blocked' mirrors disabledBuilder(): three
+  // red wedges with no wording, the hub "Edward disabled - server blocks aircraft data". 'host' is
+  // single player's menu - the difference is the _navpoints file (the note under the buttons).
+  var flight = 'sp';
+  var FLIGHT_NOTES = {
+    sp: 'Single player: every wedge works.',
+    host: 'Host: every wedge works, as in single player. Load the mission once in single player ' +
+      'first - Edward saves the D.R. landmarks and airfields into <mission>_navpoints.miz beside it. ' +
+      'Host that file and your Clients get them too.',
+    client: 'Client, the server allows player export: Edward works, but the map-point wedges read ' +
+      'Not available as Client - your own F10 marks don’t reach his menu. See Navigation, Fuel ' +
+      'and Weapons and Bombing.',
+    blocked: 'Client, the server blocks player export: Edward can’t know where the aircraft is, ' +
+      'so he stands down for the whole flight. The menu opens as a red ring and does nothing.'
+  };
+  function disabledWedges() {
+    var w = [];
+    for (var i = 0; i < 3; i++) w.push({ text: '', keepOpenHere: true, red: true });
+    w.centreText = 'Edward disabled -\nserver blocks\naircraft data';
+    w.centreAlert = true;
+    return w;
+  }
+  function forFlight(wedges) {
+    if (flight !== 'client' || !wedges.some(function (w) { return w.notAsClient; })) return wedges;
+    var out = wedges.map(function (w) {
+      if (!w.notAsClient) return w;
+      var label = (typeof w.text === 'function' ? w.text() : w.text).replace(/\s*\n\s*/g, ' ');
+      return { text: label, note: 'Not available as Client', keepOpenHere: true, dim: true };
+    });
+    for (var k in wedges) if (isNaN(Number(k))) out[k] = wedges[k];
+    return out;
+  }
+
   function showLevelFromBuilder(builderFn, labelForCrumb) {
-    var wedges = builderFn();
+    var wedges = forFlight(builderFn());
     currentWedges = wedges;
     currentBuilder = builderFn;
     isDigitLevel = wedges.some(function (w) { return w.digit; });
@@ -1711,7 +1813,7 @@
     closed = false;
     levelStack = [];
     pathLabels = [];
-    showLevelFromBuilder(rootWedges);
+    showLevelFromBuilder(flight === 'blocked' ? disabledWedges : rootWedges);
   }
 
   function closeMenu() {
@@ -1727,7 +1829,7 @@
       // Rebuilds fresh (2026-09-12) - pops the PARENT's builder function and calls it again,
       // rather than reusing whatever resolved array was current when the player drilled deeper.
       var parentBuilder = levelStack.pop();
-      var wedges = parentBuilder();
+      var wedges = forFlight(parentBuilder());
       currentWedges = wedges;
       currentBuilder = parentBuilder;
       pathLabels.pop();
@@ -1753,7 +1855,7 @@
   // specific page with its own fixed trail (e.g. ['Weapons and Bombing']), not a deeper step
   // along the path the player actually walked.
   function showGotoLevel(builderFn, crumbTrail) {
-    var wedges = builderFn();
+    var wedges = forFlight(builderFn());
     currentWedges = wedges;
     currentBuilder = builderFn;
     isDigitLevel = wedges.some(function (w) { return w.digit; });
@@ -1863,7 +1965,8 @@
     var rotate = currentWedges.rotateStart || 0;
     currentWedges.forEach(function (w, i) {
       var startA = rotate + i * step, endA = rotate + (i + 1) * step;
-      var path = el('path', { d: wedgePath(startA, endA), class: 'pie-wedge' });
+      var path = el('path', { d: wedgePath(startA, endA),
+        class: 'pie-wedge' + (w.red ? ' red' : '') + (w.note || w.red ? ' inert' : '') });
       path.addEventListener('click', function () { onWedgeClick(w); });
       svg.appendChild(path);
 
@@ -1871,18 +1974,25 @@
       var labelR = (INNER_R + OUTER_R) / 2;
       var pos = polar(CX, CY, labelR, midA);
       var lines = wrapLabel(typeof w.text === 'function' ? w.text() : w.text);
-      var t = el('text', { x: pos.x, y: pos.y - (lines.length - 1) * 5.5, class: 'pie-wedge-text' });
+      var total = lines.length + (w.note ? 1 : 0);
+      var t = el('text', { x: pos.x, y: pos.y - (total - 1) * 5.5, class: 'pie-wedge-text' + (w.dim ? ' dim' : '') });
       t.style.pointerEvents = 'none';
       lines.forEach(function (line, li) {
         var tspan = el('tspan', { x: pos.x, dy: li === 0 ? 0 : 11 });
         tspan.textContent = line;
         t.appendChild(tspan);
       });
+      if (w.note) {
+        var noteSpan = el('tspan', { x: pos.x, dy: 11, class: 'pie-wedge-note' });
+        noteSpan.textContent = w.note;
+        t.appendChild(noteSpan);
+      }
       svg.appendChild(t);
     });
 
     // Center hub
-    var hub = el('circle', { cx: CX, cy: CY, r: CENTER_R, class: 'pie-center' });
+    var alert = !!currentWedges.centreAlert;
+    var hub = el('circle', { cx: CX, cy: CY, r: CENTER_R, class: 'pie-center' + (alert ? ' alert' : '') });
     svg.appendChild(hub);
     var hit = el('circle', { cx: CX, cy: CY, r: CENTER_R, class: 'pie-center-hit' + (isDigitLevel && digitBuffer ? ' confirmable' : '') });
     hit.addEventListener('click', onCenterConfirm);
@@ -1906,7 +2016,8 @@
       // real and a wayfinding label reads better here than a repeated word.
       var crumb = pathLabels.length ? pathLabels[pathLabels.length - 1] : 'EDWARD';
       var hubLines = wrapLabel(currentWedges.centreText || crumb);
-      var t3 = el('text', { x: CX, y: CY + 5 - (hubLines.length - 1) * 6, class: 'pie-center-text' });
+      var t3 = el('text', { x: CX, y: CY + 5 - (hubLines.length - 1) * 6,
+        class: 'pie-center-text' + (alert ? ' alert' : '') });
       hubLines.forEach(function (line, li) {
         var tspan = el('tspan', { x: CX, dy: li === 0 ? 0 : 12 });
         tspan.textContent = line;
@@ -1915,6 +2026,22 @@
       svg.appendChild(t3);
     }
   }
+
+  // Kind-of-flight buttons: pick one, and the dial reopens at its root as that flight shows it.
+  function setFlight(kind) {
+    flight = kind;
+    var btns = document.querySelectorAll('#pieFlight button');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-flight') === kind ? 'true' : 'false');
+    }
+    document.getElementById('pieFlightNote').textContent = FLIGHT_NOTES[kind];
+    if (closed) render(); else openRoot();
+  }
+  var flightBtns = document.querySelectorAll('#pieFlight button');
+  for (var fb = 0; fb < flightBtns.length; fb++) {
+    flightBtns[fb].addEventListener('click', function () { setFlight(this.getAttribute('data-flight')); });
+  }
+  document.getElementById('pieFlightNote').textContent = FLIGHT_NOTES[flight];
 
   document.getElementById('pieReopenBtn').addEventListener('click', openRoot);
   document.getElementById('pieBackBtn').addEventListener('click', stepBack);
