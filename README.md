@@ -26,6 +26,12 @@ requests**. The mod's source code lives elsewhere and is not public.
 The last three are written in the manner of a wartime Air Publication, which felt like the right register for
 an aeroplane of this vintage.
 
+Also useful for anyone flying the Mosquito, with or without Edward:
+
+- **[Mosquito FB VI fuel economy (AMPG)](Mosquito_AMPG.html)** — air miles per gallon measured in
+  DCS at five heights, for each rpm, boost, mixture and radiator-shutter setting, with the
+  recommended cruise setting at each height.
+
 ## Reporting a bug or asking for something
 
 There are two forms (a free GitHub account is needed to send either):
