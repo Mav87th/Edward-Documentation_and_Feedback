@@ -468,6 +468,10 @@ Settings &mdash; Automations &mdash;
       what it is: <span class="menu-label">Heading &deg;M</span>,
       <span class="menu-label">Altitude ft.</span>, or <span class="menu-label">Manual tune</span>
       for a frequency.</p>
+      <p><i>Note.</i> &mdash; A moment is to be allowed after the last digit before the centre hub is
+      clicked. A click made very quickly upon the last digit may be lost: the ring closes and the
+      figure is not set. Should this occur, the ring is to be opened again and the figure entered
+      anew.</p>
       <p>The centre hub reads <span class="menu-label">Edward</span> by default. Where the ring
       itself has some current reading of its own to give &mdash; <span class="menu-label">Navigation</span>'s
       nav picture, <span class="menu-label">Drift-Recorder</span>'s reading, <span class="menu-label">By
@@ -497,7 +501,7 @@ Settings &mdash; Automations &mdash;
       back the file the installer relaxed. Without it the greater part of EDWARD cannot start in the
       mission. A message of its own is then shown for one minute, directing that DCS be closed and
       <code>Install.bat</code> be run again, and the red ring's hub reads
-      <span class="menu-label">Edward disabled &ndash; run Install.bat</span>. He returns once the
+      <span class="menu-label">Edward disabled &ndash; run Install.bat</span>. EDWARD returns once the
       installer has been run and DCS restarted.</p>
       <p class="screen-only">What each kind of flight can use &mdash; single player, hosting, or a
       Client on a server that allows or withholds aircraft data &mdash; may be seen by choosing it
@@ -517,9 +521,9 @@ Settings &mdash; Automations &mdash;
       <p>Two groups are given, both read-only: Weather (Wind, Temp, QNH) and Aircraft (Ammo,
       Damage). Each reading is given immediately upon the wedge being clicked, and the ring remains
       open afterward, so that several readings may be taken in succession.</p>
-      <p>A third wedge, <span class="menu-label">Debug Log</span>, shows whether Edward is writing
-      his extra log lines and switches them on or off. With it off, as delivered, Edward writes to
-      DCS's log only what he needs: failures, start-up, and the events of a flight. With it on he
+      <p>A third wedge, <span class="menu-label">Debug Log</span>, shows whether the mod is writing
+      its extra log lines and switches them on or off. With it off, as delivered, the mod writes to
+      DCS's log only what is needed: failures, start-up, and the events of a flight. With it on it
       writes also every message given, the clicks upon the menu, and the detail of each step &mdash;
       wanted only when something is to be reported as misbehaving. The choice is kept in
       <code>EdwardConfig.lua</code>; the scripts of the mission take it up at the next mission
@@ -547,14 +551,23 @@ Settings &mdash; Automations &mdash;
       <p>Power On: in a cold aircraft on the ground, a few seconds after you are in the cockpit,
       EDWARD says &ldquo;Let me get the power sir&rdquo; and switches the main power on. If you have
       put the power on yourself first, he leaves it. When you ask the ground crew to prime the
-      engines and they answer, EDWARD switches on both magnetos of one engine (&ldquo;Magnetos on,
-      port engine&rdquo; or starboard), and those of the other engine once the first runs smoothly,
+      engines and they answer, EDWARD switches on both magnetos of the port engine (&ldquo;Magnetos
+      on, port engine&rdquo;), and those of the starboard engine once the port engine runs smoothly,
       anywhere between 600 and 1,700 rpm. Pitot Heat and the radiator shutters wait
-      until the power is on and, at night, his lights are on.</p>
+      until the power is on and, at night, his lights are on. On the ground, EDWARD keeps each
+      engine's radiator shutter closed until that engine's coolant is warm, somewhere between 40
+      and 50&deg;C, then opens it.</p>
+      <p>Cold weather tip: below freezing the engines are hard to start. Set the throttle just
+      cracked open and leave it there. Press the starter, count 4 propeller blades, then press the
+      booster coil and hold both buttons. Expect 2 or 3 false starts per engine: the engine fires and
+      dies. Keep trying.</p>
       <p>Night Lights: at night EDWARD puts the right instrument light, the J.B.B. light and the UV
       light on one by one, a few seconds after the power comes on, puts the first two out once you are taxiing, and back on
       after a night landing once you have slowed to taxi speed. At dawn he puts out the right
-      instrument and J.B.B. lights, and the UV light at sunrise.</p>
+      instrument and J.B.B. lights, and the UV light at sunrise.
+      In flight at night he puts the bomb panel light on for a few seconds while he reads his chart
+      for the one-minute call before a waypoint, and while he arms the bombs at the IP and makes the
+      bomb panel safe after the run.</p>
       <p>Arming Management governs the bomb run as a whole. Bombbay Automation governs only whether
       EDWARD works the bomb doors himself during a run. Bomb Run Calls holds three switches for what
       EDWARD says between the IP and the target (see 4.7): Landmark Calls, Height &amp; Speed Calls,
@@ -935,10 +948,9 @@ Settings &mdash; Automations &mdash;
       now.&rdquo; &mdash; but none in the last mile;</p>
       <p>(b) every fifteen or twenty seconds, the height against the target waypoint's, spoken only
       when it is off &mdash; &ldquo;A little high.&rdquo;, &ldquo;Way low.&rdquo; &mdash; until ten
-      seconds out; and in the last minute, at every check, the true airspeed &mdash; &ldquo;Speed
-      215.&rdquo; The target waypoint's speed is the bombing speed, so hold it for that last minute.
-      A map point carries no height or speed of its own, so with a map-point target these calls are
-      not given;</p>
+      seconds out. The target waypoint's speed is the bombing speed, so hold it for the last minute.
+      A map point carries no height of its own, so with a map-point target these calls are not
+      given;</p>
       <p>(c) at two miles, the target cue &mdash; &ldquo;Target coming up &mdash; just past the
       Church, dead ahead.&rdquo;, or, with nothing near it to name, &ldquo;Target dead ahead, two
       miles.&rdquo; If the aircraft is not heading straight for the target, the cue says where it lies
@@ -951,8 +963,13 @@ Settings &mdash; Automations &mdash;
       TGT mark &mdash; EDWARD tells how the flight stands against it, to the second and in time
       only: &ldquo;1min 12 seconds late for target.&rdquo; or &ldquo;On time for target.&rdquo;</p>
       <p>He does so at the start of every leg up to the IP, and again whenever the difference passes
-      a further whole minute, but never in the last minute before the target. The speeds to fly
-      remain those of the waypoints, given with each new leg.</p>
+      a further whole minute, but never in the last minute before the target. At each turning
+      point he compares the clock with that point's planned time, as a navigator kept his log; when
+      late, he gives the speed that brings you over the target on time across the legs still to
+      fly &mdash; &ldquo;Fly 248 mph to be on time for target.&rdquo; &mdash; or, should that be
+      beyond what the Mosquito can fly, the speed for the next waypoint.</p>
+      <p>A wide pass of the IP still counts: whenever EDWARD says &ldquo;At IP now&rdquo;, the run
+      begins.</p>
       <p>Run In Altitude and Run In Speed are fitted under the map-point branches, a map point
       carrying no authored run-in figures of its own; each is a digit ring, and once a figure is
       given the wedge carries it thereafter.</p>

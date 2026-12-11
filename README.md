@@ -64,6 +64,18 @@ here so the mod can be read about and discussed while it is finished.
 The download will include `INSTALL_GUIDE.txt`, with the install steps and how to fly Edward in
 multiplayer.
 
+### Multiplayer
+
+Every pilot who wants Edward installs the mod on their own PC; pilots without the mod can join and
+fly as normal. The mod works on any server that allows aircraft data export.
+
+For the D.R. landmark calls, the mission needs one step before it is hosted: someone with the mod
+loads it once in single player. The mod then saves it as `<mission>_navpoints.miz`, and the server
+hosts that file instead of the original. Joining pilots get the landmarks with the mission.
+
+The mod does this for every mission loaded in single player, so these files appear beside your
+missions. They are ordinary missions and can be deleted. Full steps are in `INSTALL_GUIDE.txt`.
+
 ### When Edward switches himself off
 
 Edward needs two things from DCS. If either is missing, he does not half-work: he switches himself
@@ -76,7 +88,7 @@ off, tells you why when you get into the cockpit, and the `e` menu shows a red r
   your side; on another server, or in single player, he works again.
 - **Mission scripting.** The installer relaxes DCS's mission scripting so Edward can run in
   missions. A DCS update or repair locks it again. Edward notices, and asks you to close DCS and run
-  `Install.bat` again. After that and a DCS restart, he works again.
+  `Install.bat` again. After that and a DCS restart, Edward works again.
 
 Edward is in active development and is not finished. Things move, and some of what is described in
 the documentation has been tested more thoroughly than the rest — where that matters, the guides say
