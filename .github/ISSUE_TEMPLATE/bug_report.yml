@@ -62,6 +62,18 @@ body:
     validations:
       required: false
 
+  - type: textarea
+    id: install-check
+    attributes:
+      label: Installation check (optional)
+      description: |
+        Only if you are asked for it, or would like to add it: double-click `Check-Edward.bat` in
+        the folder you extracted the mod's zip to, and copy the text from its window here. It shows
+        the installed version and any of the mod's files changed or missing since install.
+      render: text
+    validations:
+      required: false
+
   - type: input
     id: dcs-version
     attributes:

@@ -55,14 +55,14 @@ lack of detail.
 
 ## Status
 
-**Edward is not available to download yet.** When it is released, the download
-(`Edward_Mod_Files.zip`) will be on this repository's
-[Releases page](https://github.com/Mav87th/Edward-Documentation_and_Feedback/releases), and also on
-the [DCS World User Files](https://www.digitalcombatsimulator.com/en/files/). The documentation is
-here so the mod can be read about and discussed while it is finished.
+**Edward 1.0 is out.** Download `Edward_Mod_Files.zip` from the
+[latest release](https://github.com/Mav87th/Edward-Documentation_and_Feedback/releases/latest).
+It is also coming to the [DCS World User Files](https://www.digitalcombatsimulator.com/en/files/).
+Windows only.
 
-The download will include `INSTALL_GUIDE.txt`, with the install steps and how to fly Edward in
-multiplayer.
+To install: extract the zip, close DCS, double-click `Install.bat`, then start DCS. The zip
+includes `INSTALL_GUIDE.txt`, with the install steps and how to fly Edward in multiplayer. Run
+`Install.bat` again after every DCS update or repair.
 
 ### Multiplayer
 
@@ -90,6 +90,5 @@ off, tells you why when you get into the cockpit, and the `e` menu shows a red r
   missions. A DCS update or repair locks it again. Edward notices, and asks you to close DCS and run
   `Install.bat` again. After that and a DCS restart, Edward works again.
 
-Edward is in active development and is not finished. Things move, and some of what is described in
-the documentation has been tested more thoroughly than the rest — where that matters, the guides say
-so rather than leaving you to find out in the air.
+This is the first release. Edward is still being developed; the guides say where something has been
+tested less than the rest.
