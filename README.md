@@ -55,7 +55,7 @@ lack of detail.
 
 ## Status
 
-**Edward 1.0 is out.** Download `Edward_Mod_Files.zip` from the
+**Edward 1.1 is out** - a hotfix: Edward now works in protected (encrypted) campaigns. Download `Edward_Mod_Files.zip` from the
 [latest release](https://github.com/Mav87th/Edward-Documentation_and_Feedback/releases/latest).
 It is also coming to the [DCS World User Files](https://www.digitalcombatsimulator.com/en/files/).
 Windows only.
@@ -90,5 +90,5 @@ off, tells you why when you get into the cockpit, and the `e` menu shows a red r
   missions. A DCS update or repair locks it again. Edward notices, and asks you to close DCS and run
   `Install.bat` again. After that and a DCS restart, Edward works again.
 
-This is the first release. Edward is still being developed; the guides say where something has been
+Edward is still being developed; the guides say where something has been
 tested less than the rest.
