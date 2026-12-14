@@ -411,7 +411,7 @@
 
   <section>
     <h2>Check list</h2>
-    <pre style="background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:16px 18px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,monospace;font-size:0.85rem;line-height:1.7;color:var(--ink);white-space:pre;">The Edward Menu &mdash; the &ldquo;e&rdquo; key opens and closes it &mdash;
+    <pre style="background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:16px 18px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,monospace;font-size:0.85rem;line-height:1.7;color:var(--ink);white-space:pre;">The Edward Menu &mdash; the E key opens and closes it &mdash;
     Status ................ Settings ............. Fuel
     Radio .................. Navigation ............ Hold My Aircraft
     Weapons and Bombing .... Earlier Calls
@@ -427,7 +427,11 @@ Settings &mdash; Automations &mdash;
 
     <div class="step"><h3><span class="num">4.</span> The Edward Menu</h3>
       <p>The menu is a radial dial superimposed upon the cockpit, opened and closed with the
-      &ldquo;e&rdquo; key while flying. It is available only during flight in the Mosquito F.B. Mk.
+      E key while flying. E is the default of the Controls entry <span class="menu-label">Edward:
+      open/close menu</span> (Options &rarr; Controls &rarr; Mosquito &rarr; Communications), which may
+      be set to another key or to a stick button. The key does nothing while a name is being typed
+      into an F10 mark. Should a DCS update or repair remove the entry, Install.bat is to be run
+      again. It is available only during flight in the Mosquito F.B. Mk.
       VI, and not in the Mission Editor or the main menu. It is fitted with eight root wedges,
       described below at 4.1&ndash;4.8.</p>
       <p>Stepping back &mdash; by right-click, or by a wedge marked
@@ -787,9 +791,16 @@ Settings &mdash; Automations &mdash;
       <p>The lists also hold the route's Home, Landing and Alternate fields, named as their marks
       (<span class="menu-label">Funtington (Home)</span>), and any such marks the mission already
       carries when it starts.</p>
-      <p>Map points serve in single player and for the host. As a Client in multiplayer a player's own
-      F10 marks do not reach the menu, and the map-point wedges read
-      <span class="menu-label">Not available as Client</span>.</p>
+      <p>Map points serve in single player and for the host from F10 marks. As a Client in
+      multiplayer a player's own F10 marks do not reach the menu; the point is given instead from the
+      F10 map's coordinate window. Hold Left Alt and click the place on the F10 map, and press
+      <span class="menu-label">COPY</span> in the window that opens. <span class="menu-label">By Map
+      Points</span> then shows <span class="menu-label">Use Copied Point</span>, with
+      <span class="menu-label">NAV</span>, <span class="menu-label">TGT</span> and
+      <span class="menu-label">IP</span>; the point picked is held under that name (the next free
+      number when taken) for the rest of the mission, and serves every map-point wedge. Edward reads
+      the clipboard for this, but takes only DCS's own coordinate text from it. With no points yet,
+      the ring reads <span class="menu-label">Alt+click map then COPY</span>.</p>
       <p>Should two marks bear the same name, the later is held under
       the next free number (<span class="menu-label">NAV2</span>, and so on), though the map
       continues to show the name as written; it is therefore best to number the marks when placing
@@ -826,8 +837,11 @@ Settings &mdash; Automations &mdash;
       are making, taken over the last half minute so that the times do not jump. Each time is worked
       out the moment the ring is opened and again upon a further click. Like Fuel to Point it is only
       given in flight: below 120 mph each wedge reads &ldquo;when airborne&rdquo;. The landmarks
-      listed are those still ahead, not yet called. As a Client in multiplayer the waypoints and
-      landmarks are given, the map points are not.</p>
+      listed are those still ahead, not yet called. As a Client in multiplayer the map points are
+      those copied from the F10 map, as above.</p>
+      <p>A fourth wedge, <span class="menu-label">To Coast</span>, gives in a message the time to the
+      next coast along your present track. It needs the map's coastline, which Edward carries for
+      Normandy.</p>
       <div class="markings"><span class="head">Markings</span>
         <ul>
           <li><span class="menu-label">By Waypoints</span> &mdash;
@@ -865,7 +879,8 @@ Settings &mdash; Automations &mdash;
             reads <span class="menu-label">SAVED <i>n</i> OF YOURS</span>. Single player only.</li>
           <li><span class="menu-label">Time To Point</span> &mdash;
             <span class="menu-label">To Waypoint</span> (up to eight to a ring, as above),
-            <span class="menu-label">To Map Point</span> and
+            <span class="menu-label">To Map Point</span>,
+            <span class="menu-label">To Coast</span> (answered in a message) and
             <span class="menu-label">To Landmark</span> (more than eight are grouped as
             <span class="menu-label">Landmarks 1-7</span> and so on), each wedge giving its time, e.g.
             <span class="menu-label">WP3 TGT &mdash; 14 min 30 s</span> (an hour or more in hours and

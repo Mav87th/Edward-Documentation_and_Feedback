@@ -3,7 +3,7 @@
 Edward is a mod for [DCS World](https://www.digitalcombatsimulator.com/) that gives the
 de Havilland Mosquito F.B. Mk. VI the navigator it was built around. He reads the route, works the
 fuel system, tunes the radios, calls the drift, and runs the bombing approach — from a radial menu
-in the cockpit, opened with the `e` key.
+in the cockpit, opened with the `E` key (change it in the Mosquito's Controls).
 
 Named after Edward Sismore, the RAF navigator who led the Mosquitos to Amiens prison in February
 1944.
@@ -55,7 +55,9 @@ lack of detail.
 
 ## Status
 
-**Edward 1.1 is out** - a hotfix: Edward now works in protected (encrypted) campaigns. Download `Edward_Mod_Files.zip` from the
+**Edward 1.2 is out.** New: map points for multiplayer Clients (copied from the F10 map), the menu
+key as a Mosquito Controls entry you can rebind, home / landing / alternate airfields on every map,
+and the time to the coast ahead. Download `Edward_Mod_Files.zip` from the
 [latest release](https://github.com/Mav87th/Edward-Documentation_and_Feedback/releases/latest).
 It is also coming to the [DCS World User Files](https://www.digitalcombatsimulator.com/en/files/).
 Windows only.

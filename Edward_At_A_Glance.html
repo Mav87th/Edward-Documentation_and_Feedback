@@ -391,8 +391,10 @@
       navigator it was built around. He reads the route, works the fuel system, tunes the radios,
       measures the drift and runs the bombing approach, and he talks to you as he does it (in this
       first release his calls are text messages on screen, not spoken).</p>
-      <p>You control him from a round menu drawn over the cockpit. Press <span class="inline-code">e</span>
-      to open it and <span class="inline-code">e</span> again to close it.</p>
+      <p>You control him from a round menu drawn over the cockpit. Press <span class="inline-code">E</span>
+      to open it and <span class="inline-code">E</span> again to close it. To use another key or a stick
+      button, go to Options &gt; Controls &gt; Mosquito &gt; Communications &gt;
+      <span class="menu-label">Edward: open/close menu</span>.</p>
     </div>
   </section>
 
@@ -456,7 +458,7 @@
       <h3>Bombing</h3>
       <ul class="notes">
         <li>Picks the target if the mission has a waypoint named <span class="menu-label">TGT</span>, and the IP if one is named <span class="menu-label">IP</span>.</li>
-        <li>Lets you choose the target and IP yourself, from the route or from F10 map points (map points work in single player and as host; as a multiplayer Client they read <span class="menu-label">Not available as Client</span>).</li>
+        <li>Lets you choose the target and IP yourself, from the route or from F10 map points (in single player and as host from your F10 marks; as a multiplayer Client, hold Left Alt and click the F10 map, press COPY, then pick <span class="menu-label">Use Copied Point</span> in By Map Points).</li>
         <li>Arms the bombs and fuzes at the IP, one switch at a time.</li>
         <li>Opens and closes the bomb bay.</li>
         <li>Gives the course to the target from the IP and counts down the last minute.</li>
@@ -1052,7 +1054,7 @@
         action: function () { state.fuelToPoint.landing = fuelToPointResult('Landing (' + DEMO_LANDING + ')'); } },
       { text: state.fuelToPoint.alternate, keepOpenHere: true,
         action: function () { state.fuelToPoint.alternate = fuelToPointResult('Alternate (' + DEMO_ALTERNATE + ')'); } },
-      { text: 'To Map Point', submenu: fuelMarkerWedges, notAsClient: true }
+      { text: 'To Map Point', submenu: fuelMarkerWedges }
     ];
   }
   function fuelWedges() {
@@ -1251,8 +1253,24 @@
   function navWaypointChunks() {
     return [{ text: 'Load\nRoute', submenu: loadRouteWedges }].concat(waypointChunks());
   }
+  // A Client's map points come from the F10 map's COPY button (Hooks/EdwardClientNav.lua): the
+  // demo offers Use Copied Point as if a spot had just been copied.
+  function useCopiedPointWedges() {
+    var w = ['NAV', 'TGT', 'IP'].map(function (base) {
+      return { text: base, keepOpen: true, action: function () {
+        var tag = base, n = 2;
+        while (DEMO_MARKERS.indexOf(tag) >= 0) { tag = base + n; n++; }
+        DEMO_MARKERS.push(tag);
+        toast('EDMod: Map point ' + tag + ' added - pick it in By Map Points (demo)', 5);
+      } };
+    });
+    w.push({ text: 'Go Back', back: true });
+    w.centreText = 'Use copied\npoint as';
+    return w;
+  }
   function markerWedges() {
     var w = [{ text: 'Go Back', back: true }];
+    if (flight === 'client') w.push({ text: 'Use Copied\nPoint', submenu: useCopiedPointWedges });
     DEMO_MARKERS.forEach(function (tag) {
       w.push({ text: tag, keepOpen: true, action: function () {
         // Mirrors WaypointMarkerMenu.lua's selectMarkerFunc - same auto-activation as the waypoint
@@ -1488,7 +1506,7 @@
     // wedge. Order matches buildNavigationWedges() exactly.
     var w = [
       { text: 'By\nWaypoints', submenu: navWaypointChunks },
-      { text: 'By\nMap Points', submenu: markerWedges, notAsClient: true },
+      { text: 'By\nMap Points', submenu: markerWedges },
       { text: 'Drift-Recorder', submenu: driftRecorderWedges },
       { text: 'By\nDR Landmarks', submenu: drLandmarksWedges }
     ];
@@ -1677,14 +1695,14 @@
         return [
           { text: 'Go Back', back: true },
           { text: 'TGT Waypoint', submenu: function () { return waypointPickerWedges('TGT', DEMO_TGT_WAYPOINTS); } },
-          { text: 'TGT MapPoint', submenu: function () { return markerPickerWedges('TGT'); }, notAsClient: true }
+          { text: 'TGT MapPoint', submenu: function () { return markerPickerWedges('TGT'); } }
         ];
       } },
       { text: 'IP — ' + (state.weapons.selectedIP || 'none'), submenu: function () {
         return [
           { text: 'Go Back', back: true },
           { text: 'IP Waypoint', submenu: function () { return waypointPickerWedges('IP', DEMO_IP_WAYPOINTS); } },
-          { text: 'IP MapPoint', submenu: function () { return markerPickerWedges('IP'); }, notAsClient: true }
+          { text: 'IP MapPoint', submenu: function () { return markerPickerWedges('IP'); } }
         ];
       } },
       { text: 'Arm Weapons', submenu: armWeaponsWedges },
@@ -1771,9 +1789,9 @@
     host: 'Host: every wedge works, as in single player. Load the mission once in single player ' +
       'first - Edward saves the D.R. landmarks and airfields into <mission>_navpoints.miz beside it. ' +
       'Host that file and your Clients get them too.',
-    client: 'Client, the server allows player export: Edward works, but the map-point wedges read ' +
-      'Not available as Client - your own F10 marks don’t reach his menu. See Navigation, Fuel ' +
-      'and Weapons and Bombing.',
+    client: 'Client, the server allows player export: Edward works. Your own F10 marks don’t reach ' +
+      'his menu, so you give him a map point from the F10 map instead: hold Left Alt, click the spot, ' +
+      'press COPY, then Navigation > By Map Points > Use Copied Point.',
     blocked: 'Client, the server blocks player export: Edward can’t know where the aircraft is, ' +
       'so he stands down for the whole flight. The menu opens as a red ring and does nothing.'
   };
